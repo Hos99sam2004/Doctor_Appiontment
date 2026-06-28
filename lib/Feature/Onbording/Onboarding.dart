@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hossam_templete_for_apps/Core/Routes/Routes.dart';
 import 'package:hossam_templete_for_apps/Core/Services/Prefs.dart';
 import 'package:hossam_templete_for_apps/Core/Services/service_locator.dart';
+// import 'package:hossam_templete_for_apps/Feature/Onbording/Onboarding_screen.dart';
 import 'package:hossam_templete_for_apps/generated/l10n.dart' show S;
 
 class Onboarding extends StatefulWidget {
@@ -20,7 +21,7 @@ class _OnboardingState extends State<Onboarding> {
     {
       "titleKey": "onboardingTitle1",
       "descriptionKey": "onboardingDescription1",
-      "image": "assets/images/screen1.png",
+      "image": "assets/images/onbo1.jpeg",
 
       // "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTty_StL4s-czvLRnvjs-f4qazAS57qhtHf8oxwcva5waEL2jUko6RgNA_4LefXT_EvM9LMejqdeNJYGLCEXnTQhE0&s&ec=121532766",
     },
@@ -28,14 +29,14 @@ class _OnboardingState extends State<Onboarding> {
     {
       "titleKey": "onboardingTitle2",
       "descriptionKey": "onboardingDescription2",
-      "image": "assets/images/screen2.png",
+      "image": "assets/images/onbo2.jpeg",
       // "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTty_StL4s-czvLRnvjs-f4qazAS57qhtHf8oxwcva5waEL2jUko6RgNA_4LefXT_EvM9LMejqdeNJYGLCEXnTQhE0&s&ec=121532766",
     },
 
     {
       "titleKey": "onboardingTitle3",
       "descriptionKey": "onboardingDescription3",
-      "image": "assets/images/screen3.png",
+      "image": "assets/images/onbo3.jpeg",
       // "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTty_StL4s-czvLRnvjs-f4qazAS57qhtHf8oxwcva5waEL2jUko6RgNA_4LefXT_EvM9LMejqdeNJYGLCEXnTQhE0&s&ec=121532766",
     },
   ];
@@ -50,11 +51,7 @@ class _OnboardingState extends State<Onboarding> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [
-              Color.fromARGB(255, 42, 143, 245),
-              Color(0xFF89BDF0),
-              Color.fromARGB(255, 159, 189, 218),
-            ],
+            colors: [Color(0xFF3A7D73), Color(0xFF6FAFA3), Color(0xFFAED9CF)],
           ),
         ),
         child: Padding(
@@ -65,7 +62,11 @@ class _OnboardingState extends State<Onboarding> {
                 alignment: Alignment.topRight,
                 child: TextButton(
                   onPressed: () {
-                    controller.jumpToPage(pages.length - 1);
+                    controller.animateToPage(
+                      pages.length - 1,
+                      duration: const Duration(milliseconds: 500),
+                      curve: Curves.easeInOut,
+                    );
                   },
                   child: Text(
                     S.of(context).skip,

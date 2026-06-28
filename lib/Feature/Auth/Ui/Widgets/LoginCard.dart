@@ -13,11 +13,12 @@ import 'package:hossam_templete_for_apps/Feature/Auth/Ui/MainWidgets/SignUp.dart
 import 'package:hossam_templete_for_apps/generated/l10n.dart';
 
 class LoginCard extends StatelessWidget {
-  const LoginCard({super.key});
+  const LoginCard({super.key, required this.cubit});
+
+  final AuthCubit cubit;
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<AuthCubit>();
     return Form(
       key: cubit.loginFormKey,
       autovalidateMode: cubit.autovalidateMode,
@@ -122,7 +123,6 @@ class LoginCard extends StatelessWidget {
                       "auth_token",
                       (data.token).toString(),
                     );
-                   
                   }
                 },
                 builder: (context, state) {

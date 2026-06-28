@@ -6,14 +6,16 @@ import 'package:hossam_templete_for_apps/Core/Services/service_locator.dart';
 import 'package:hossam_templete_for_apps/Feature/Auth/Logic/cubit/auth_cubit.dart';
 import 'package:hossam_templete_for_apps/Feature/Auth/Ui/Widgets/Headers.dart';
 import 'package:hossam_templete_for_apps/Feature/Auth/Ui/Widgets/LoginCard.dart';
+
 class Login extends StatelessWidget {
   Login({super.key});
 
+  final AuthCubit _cubit = sl<AuthCubit>();
+
   @override
   Widget build(BuildContext context) {
-    // final int index = Index;
-    return BlocProvider(
-      create: (context) => sl<AuthCubit>(),
+    return BlocProvider.value(
+      value: _cubit,
       child: Scaffold(
         backgroundColor: const Color(0xffF6F9FC),
         body: Container(
@@ -39,7 +41,7 @@ class Login extends StatelessWidget {
                   child: const Header(),
                 ),
                 SizedBox(height: 50.h),
-                LoginCard(),
+                LoginCard(cubit: _cubit),
               ],
             ),
           ),

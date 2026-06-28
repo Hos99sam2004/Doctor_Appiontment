@@ -54,20 +54,20 @@ class S {
     return Localizations.of<S>(context, S);
   }
 
-  /// `Student Attendance App`
+  /// `Doctor Booking App`
   String get appTitle {
     return Intl.message(
-      'Student Attendance App',
+      'Doctor Booking App',
       name: 'appTitle',
       desc: '',
       args: [],
     );
   }
 
-  /// `Intelligence Attendance System`
+  /// `Doctor Booking System`
   String get headerTitle {
     return Intl.message(
-      'Intelligence Attendance System',
+      'Doctor Booking System',
       name: 'headerTitle',
       desc: '',
       args: [],
@@ -89,60 +89,60 @@ class S {
     return Intl.message('Skip', name: 'skip', desc: '', args: []);
   }
 
-  /// `Attendance App`
+  /// `Find the Right Doctor`
   String get onboardingTitle1 {
     return Intl.message(
-      'Attendance App',
+      'Find the Right Doctor',
       name: 'onboardingTitle1',
       desc: '',
       args: [],
     );
   }
 
-  /// `Easily track your attendance and stay organized with My Attendance app.`
+  /// `Search for trusted doctors by specialty.`
   String get onboardingDescription1 {
     return Intl.message(
-      'Easily track your attendance and stay organized with My Attendance app.',
+      'Search for trusted doctors by specialty.',
       name: 'onboardingDescription1',
       desc: '',
       args: [],
     );
   }
 
-  /// `Student Attendance Management`
+  /// `Book Appointments Easily`
   String get onboardingTitle2 {
     return Intl.message(
-      'Student Attendance Management',
+      'Book Appointments Easily',
       name: 'onboardingTitle2',
       desc: '',
       args: [],
     );
   }
 
-  /// `• Enter your personal data. \n• Scan the QR code. \n• Automatically record attendance. \n• Fast and easy.`
+  /// `Choose a suitable time and confirm your appointment.`
   String get onboardingDescription2 {
     return Intl.message(
-      '• Enter your personal data. \n• Scan the QR code. \n• Automatically record attendance. \n• Fast and easy.',
+      'Choose a suitable time and confirm your appointment.',
       name: 'onboardingDescription2',
       desc: '',
       args: [],
     );
   }
 
-  /// `Teacher Attendance`
+  /// `Manage Your Health`
   String get onboardingTitle3 {
     return Intl.message(
-      'Teacher Attendance',
+      'Manage Your Health',
       name: 'onboardingTitle3',
       desc: '',
       args: [],
     );
   }
 
-  /// `• Create attendance sessions. \n• Display QR code for students. \n• Monitor attendance in real-time. \n• Save records. \n• Ease of access for students.`
+  /// `Get reminders and manage all your appointments in one place.`
   String get onboardingDescription3 {
     return Intl.message(
-      '• Create attendance sessions. \n• Display QR code for students. \n• Monitor attendance in real-time. \n• Save records. \n• Ease of access for students.',
+      'Get reminders and manage all your appointments in one place.',
       name: 'onboardingDescription3',
       desc: '',
       args: [],

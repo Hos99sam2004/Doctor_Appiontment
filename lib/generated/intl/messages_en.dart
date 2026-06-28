@@ -25,7 +25,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "alreadyHaveAccount": MessageLookupByLibrary.simpleMessage(
       "Already have an account?",
     ),
-    "appTitle": MessageLookupByLibrary.simpleMessage("Student Attendance App"),
+    "appTitle": MessageLookupByLibrary.simpleMessage("Doctor Booking App"),
     "contactTeacher": MessageLookupByLibrary.simpleMessage("Contact Teacher"),
     "createAccount": MessageLookupByLibrary.simpleMessage("Create Account"),
     "emailAddressLabel": MessageLookupByLibrary.simpleMessage("Email Address"),
@@ -50,7 +50,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "headerSubtitle": MessageLookupByLibrary.simpleMessage("Get Started"),
     "headerTitle": MessageLookupByLibrary.simpleMessage(
-      "Intelligence Attendance System",
+      "Doctor Booking System",
     ),
     "idPrefix": MessageLookupByLibrary.simpleMessage("ID :: "),
     "loginButton": MessageLookupByLibrary.simpleMessage("Login"),
@@ -66,22 +66,24 @@ class MessageLookup extends MessageLookupByLibrary {
       "If you don\'t have an account,",
     ),
     "onboardingDescription1": MessageLookupByLibrary.simpleMessage(
-      "Easily track your attendance and stay organized with My Attendance app.",
+      "Search for trusted doctors by specialty.",
     ),
     "onboardingDescription2": MessageLookupByLibrary.simpleMessage(
-      "• Enter your personal data. \n• Scan the QR code. \n• Automatically record attendance. \n• Fast and easy.",
+      "Choose a suitable time and confirm your appointment.",
     ),
     "onboardingDescription3": MessageLookupByLibrary.simpleMessage(
-      "• Create attendance sessions. \n• Display QR code for students. \n• Monitor attendance in real-time. \n• Save records. \n• Ease of access for students.",
+      "Get reminders and manage all your appointments in one place.",
     ),
     "onboardingGetStarted": MessageLookupByLibrary.simpleMessage("Get Started"),
     "onboardingNext": MessageLookupByLibrary.simpleMessage("Next"),
-    "onboardingTitle1": MessageLookupByLibrary.simpleMessage("Attendance App"),
+    "onboardingTitle1": MessageLookupByLibrary.simpleMessage(
+      "Find the Right Doctor",
+    ),
     "onboardingTitle2": MessageLookupByLibrary.simpleMessage(
-      "Student Attendance Management",
+      "Book Appointments Easily",
     ),
     "onboardingTitle3": MessageLookupByLibrary.simpleMessage(
-      "Teacher Attendance",
+      "Manage Your Health",
     ),
     "passwordHint": MessageLookupByLibrary.simpleMessage("Enter your password"),
     "passwordLabel": MessageLookupByLibrary.simpleMessage("Password"),

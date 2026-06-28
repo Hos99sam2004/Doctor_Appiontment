@@ -25,7 +25,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "alreadyHaveAccount": MessageLookupByLibrary.simpleMessage(
       "هل لديك حساب بالفعل؟",
     ),
-    "appTitle": MessageLookupByLibrary.simpleMessage("تطبيق حضور الطلاب"),
+    "appTitle": MessageLookupByLibrary.simpleMessage("تطبيق  طبيبك"),
     "contactTeacher": MessageLookupByLibrary.simpleMessage("تواصل مع المعلم"),
     "createAccount": MessageLookupByLibrary.simpleMessage("إنشاء حساب"),
     "emailAddressLabel": MessageLookupByLibrary.simpleMessage(
@@ -51,7 +51,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "الرجاء إدخال الاسم الكامل",
     ),
     "headerSubtitle": MessageLookupByLibrary.simpleMessage("ابدأ الآن"),
-    "headerTitle": MessageLookupByLibrary.simpleMessage("نظام الحضور الذكي"),
+    "headerTitle": MessageLookupByLibrary.simpleMessage(
+      "نظام حجز المواعيد الذكي",
+    ),
     "idPrefix": MessageLookupByLibrary.simpleMessage("الرقم التعريفي :: "),
     "loginButton": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
     "loginSuccessful": MessageLookupByLibrary.simpleMessage(
@@ -64,21 +66,25 @@ class MessageLookup extends MessageLookupByLibrary {
     "namePrefix": MessageLookupByLibrary.simpleMessage("الاسم :: "),
     "noAccount": MessageLookupByLibrary.simpleMessage("إذا لم يكن لديك حساب،"),
     "onboardingDescription1": MessageLookupByLibrary.simpleMessage(
-      "تتبع حضورك بسهولة واحفظ بياناتك منظمة مع تطبيق الحضور.",
+      "اكتشف الأطباء في مختلف التخصصات بسهولة.",
     ),
     "onboardingDescription2": MessageLookupByLibrary.simpleMessage(
-      "• ادخل بياناتك الشخصية. \n• امسح رمز الاستجابة السريعة. \n• سجل الحضور تلقائيًا. \n• سريع وسهل.",
+      "اختر الوقت المناسب وأكد حجزك فورًا.",
     ),
     "onboardingDescription3": MessageLookupByLibrary.simpleMessage(
-      "• أنشئ جلسات الحضور. \n• اعرض رمز الاستجابة للطلاب. \n• راقب الحضور في الوقت الحقيقي. \n• احفظ السجلات. \n• سهولة الوصول للطلاب.",
+      "احصل على التذكيرات وأدر جميع مواعيدك من مكان واحد",
     ),
     "onboardingGetStarted": MessageLookupByLibrary.simpleMessage("ابدأ الآن"),
     "onboardingNext": MessageLookupByLibrary.simpleMessage("التالي"),
-    "onboardingTitle1": MessageLookupByLibrary.simpleMessage("تطبيق الحضور"),
-    "onboardingTitle2": MessageLookupByLibrary.simpleMessage(
-      "إدارة حضور الطلاب",
+    "onboardingTitle1": MessageLookupByLibrary.simpleMessage(
+      "ابحث عن الطبيب المناسب",
     ),
-    "onboardingTitle3": MessageLookupByLibrary.simpleMessage("حضور المعلمين"),
+    "onboardingTitle2": MessageLookupByLibrary.simpleMessage(
+      "احجز موعدك في ثوانٍ",
+    ),
+    "onboardingTitle3": MessageLookupByLibrary.simpleMessage(
+      "تابع مواعيدك بسهولة",
+    ),
     "passwordHint": MessageLookupByLibrary.simpleMessage("أدخل كلمة المرور"),
     "passwordLabel": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
     "passwordRequired": MessageLookupByLibrary.simpleMessage(

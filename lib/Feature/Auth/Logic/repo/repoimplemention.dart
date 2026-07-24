@@ -1,74 +1,68 @@
-import 'package:dio/dio.dart';
 import 'package:dartz/dartz.dart';
-import 'package:hossam_templete_for_apps/Core/errors/Failure.dart';
+import 'package:hossam_templete_for_apps/Core/errors/exception.dart';
 import 'package:hossam_templete_for_apps/Feature/Auth/Logic/models/LoginRequestModel.dart';
 import 'package:hossam_templete_for_apps/Feature/Auth/Logic/models/LoginResponseModel.dart';
 import 'package:hossam_templete_for_apps/Feature/Auth/Logic/models/RegisterRequestModel.dart';
-import 'package:hossam_templete_for_apps/Feature/Auth/Logic/models/RegisterResponseModel.dart';
+// import 'package:hossam_templete_for_apps/Feature/Auth/Logic/models/RegisterResponseModel.dart';
 import 'package:hossam_templete_for_apps/Feature/Auth/Logic/repo/repo.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class Repoimplemention implements Repo {
-  final SupabaseClient subabase;
+  final SupabaseClient supabase;
 
-  Repoimplemention({required this.subabase});
+  Repoimplemention({required this.supabase});
 
   @override
-  Future<Either<Failure, LoginResponseModels>> login({
+  Future<Either<CustomException, LoginResponseModels>> login({
     required LoginRequestModels loginRequestModel,
   }) async {
     try {
-      final response = await subabase.auth.signInWithPassword(
+      final response = await supabase.auth.signInWithPassword(
         email: loginRequestModel.email ?? '',
         password: loginRequestModel.password ?? '',
       );
-
-      final loginResponse = LoginResponseModels(
-        token: response.session?.accessToken,
-        email: response.user?.email,
-        name: response.user?.userMetadata?['name']?.toString(),
-        phone: response.user?.phone,
-        role: response.user?.userMetadata?['role']?.toString(),
+      final data = LoginResponseModels(
+        user: response.user,
+        session: response.session,
       );
-
-      return Right(loginResponse);
-    } on AuthException catch (e) {
-      return Left(ServerFailure(errMessage: e.message));
-    } on DioException catch (e) {
-      return Left(ServerFailure.fromDioExcepiton(e));
+      return Right(data);
     } catch (e) {
-      return Left(ServerFailure(errMessage: e.toString()));
+      return Left(CustomException(errMessage: e.toString()));
     }
   }
 
   @override
-  Future<Either<Failure, RegisterResponseModels>> register({
+  Future<Either<CustomException, LoginResponseModels>> register({
     required RegisterRequestModels registerRequestModel,
   }) async {
     try {
-      final response = await subabase.auth.signUp(
-        email: registerRequestModel.email ?? '',
-        password: registerRequestModel.password ?? '',
-        phone: registerRequestModel.phone,
+      final response = await supabase.auth.signUp(
+        password: registerRequestModel.password!,
+        email: registerRequestModel.email!,
         data: {
-          'name': registerRequestModel.name ?? '',
-          'role': registerRequestModel.role ?? 'Student',
+          "FullName": registerRequestModel.name,
+          "Phone": registerRequestModel.phone,
+          // "Role": registerRequestModel.role,
         },
       );
 
-      return Right(
-        RegisterResponseModels(
-          message: response.user != null
-              ? 'Account created successfully'
-              : 'Please check your email to confirm the account',
-        ),
+      await supabase.from('profiles').insert({
+        'id': response.user!.id,
+        'full_name': registerRequestModel.name,
+        'phone': registerRequestModel.phone,
+        'email': registerRequestModel.email,
+        'avatar_url': null,
+        'role': registerRequestModel.role,
+      });
+
+      final data = LoginResponseModels(
+        user: response.user,
+        session: response.session,
       );
-    } on AuthException catch (e) {
-      return Left(ServerFailure(errMessage: e.message));
-    } on DioException catch (e) {
-      return Left(ServerFailure.fromDioExcepiton(e));
-    } catch (e) {
-      return Left(ServerFailure(errMessage: e.toString()));
+      print(response);
+      return Right(data);
+    }  catch (e) {
+      return Left(CustomException(errMessage: e.toString()));
     }
   }
 }

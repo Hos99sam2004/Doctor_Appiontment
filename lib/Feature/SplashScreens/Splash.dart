@@ -1,6 +1,5 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hossam_templete_for_apps/Core/Routes/Routes.dart';
 import 'package:hossam_templete_for_apps/Core/Services/Prefs.dart';
@@ -27,28 +26,29 @@ class _SplashScreenState extends State<SplashScreen> {
 
   void handleNavigation() {
     final token = sl<Prefs>().getString("auth_token");
-    final userRole = sl<Prefs>().getString("user_role");
-    final teacherStatus = sl<Prefs>().getString("teacherStatus");
+    final role = sl<Prefs>().getString("role");
     final isShowOnboarding = sl<Prefs>().getBool("showOnboarding");
+    final isCompletedProfile = sl<Prefs>().getBool("completed_profile");
+    final isUnderReview = sl<Prefs>().getBool("Doctor_status_under_review");
 
     if (!mounted) return;
 
-    log("Token: $token, User Role: $userRole, Teacher Status: $teacherStatus");
-
-    if (token != null && token.isNotEmpty) {
-      if (userRole == "Student") {
-        // context.go(Routes.studentHome);
-      } else if (userRole == "Teacher" && teacherStatus == "Approved") {
-        // context.pushReplacement(Routes.teacherHome);
-      } else {
-        // context.go(Routes.verifyTeacher);
-      }
+    if (isShowOnboarding != true) {
+      context.go(Routes.onboarding);
+    } else if (token == null) {
+      context.go(Routes.login);
+    } else if (role == 'doctor' &&
+        isCompletedProfile == true &&
+        isUnderReview == false) {
+      context.go(Routes.doctorDashboard);
+    } else if (role == 'doctor' &&
+        isCompletedProfile == true &&
+        isUnderReview == true) {
+      context.go(Routes.underReview);
+    } else if (role == 'doctor' && isCompletedProfile == false) {
+      context.go(Routes.completeProfile);
     } else {
-      if (isShowOnboarding != true) {
-        context.go(Routes.onboarding);
-      } else {
-        context.go(Routes.login);
-      }
+      context.go(Routes.patientHomeScreen);
     }
   }
 
@@ -58,18 +58,27 @@ class _SplashScreenState extends State<SplashScreen> {
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
+          // color: ,
           gradient: LinearGradient(
             colors: [
-              Color.fromARGB(255, 42, 143, 245),
-              Color(0xFF89BDF0),
-              Color.fromARGB(255, 159, 189, 218),
+              Color(0xffADA996),
+              Color(0xffF2F2F2),
+              Color(0xffDBDBDB),
+              Color(0xffEAEAEA),
             ],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
         ),
-        child: Center(child: Image.asset('assets/images/logo.png')),
+        child: Center(
+          child: Image.asset(
+            'assets/images/logo copy.png',
+            fit: BoxFit.cover,
+            width: 350.w,
+            height: 800.h,
+          ),
+        ),
       ),
     );
   }

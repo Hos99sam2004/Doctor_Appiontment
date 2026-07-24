@@ -3,6 +3,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hossam_templete_for_apps/Core/Routes/Routes.dart' show Routes;
 import 'package:hossam_templete_for_apps/Feature/Auth/Logic/cubit/auth_cubit.dart';
 import 'package:hossam_templete_for_apps/Core/Services/Prefs.dart';
 import 'package:hossam_templete_for_apps/Core/Services/service_locator.dart';
@@ -19,20 +21,15 @@ class LoginCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Form(
       key: cubit.loginFormKey,
       autovalidateMode: cubit.autovalidateMode,
       child: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: colorScheme.surface,
           borderRadius: BorderRadius.circular(16.r),
-          gradient: LinearGradient(
-            colors: [
-              const Color.fromARGB(255, 4, 0, 249).withOpacity(0.5),
-              const Color.fromARGB(255, 10, 215, 246).withOpacity(0.6),
-              const Color.fromARGB(255, 148, 24, 236).withOpacity(0.4),
-            ],
-          ),
         ),
         child: Padding(
           padding: EdgeInsets.all(20.w),
@@ -82,20 +79,17 @@ class LoginCard extends StatelessWidget {
               ),
               SizedBox(height: 8.h),
               GestureDetector(
-                onTap: () {
-                  // UrlLauncherService.openUrl(
-                  //   context,
-                  //   // "https://student-attendane-app-api.vercel.app/api/v1/password/forgot-password/",
-                  //   EndPoints.forGetPassword,
-                  // );
-                },
+                onTap: () {},
                 child: FadeInUp(
                   delay: Duration(milliseconds: 1000),
                   child: Align(
                     alignment: Alignment.centerRight,
                     child: Text(
                       S.of(context).forgotPassword,
-                      style: TextStyle(fontSize: 14.sp, color: Colors.white),
+                      style: TextStyle(
+                        fontSize: 14.sp,
+                        color: colorScheme.primary,
+                      ),
                     ),
                   ),
                 ),
@@ -103,26 +97,52 @@ class LoginCard extends StatelessWidget {
               SizedBox(height: 16.h),
               BlocConsumer<AuthCubit, AuthState>(
                 listener: (context, state) {
-                  if (state is AuthLoginLoading) {}
-
                   if (state is AuthLoginFailure) {
                     showSnackBar(
                       context,
                       state.errMessage,
-                      color: Colors.red[400]!,
+                      color: colorScheme.error,
                     );
                   }
                   if (state is AuthLoginSuccess) {
                     showSnackBar(
                       context,
                       S.of(context).loginSuccessful,
-                      color: Colors.green[400]!,
+                      color: colorScheme.primary,
                     );
                     final data = state.loginResponseModels;
                     sl<Prefs>().setString(
                       "auth_token",
-                      (data.token).toString(),
+                      data.session!.accessToken,
                     );
+
+                    cubit.supabase
+                        .from("profiles")
+                        .select()
+                        .eq("id", data.session!.user.id)
+                        .single()
+                        .then((value) {
+                          sl<Prefs>().setBool(
+                            "completed_profile",
+                            value['profile_completed'],
+                          );
+                          sl<Prefs>().setString("role", value['role']);
+                          bool doctorstatus = sl<Prefs>().getBool(
+                            "Doctor_status_under_review",
+                          );
+                          value['role'] == "doctor" &&
+                                  value['profile_completed'] == false
+                              ? context.go(Routes.completeProfile)
+                              : value['role'] == "doctor" &&
+                                    value['profile_completed'] == true &&
+                                    doctorstatus == false
+                              ? context.go(Routes.doctorDashboard)
+                              : value['role'] == "doctor" &&
+                                    value['profile_completed'] == true &&
+                                    doctorstatus == true
+                              ? context.go(Routes.underReview)
+                              : context.go(Routes.patientHomeScreen);
+                        });
                   }
                 },
                 builder: (context, state) {
@@ -154,13 +174,12 @@ class LoginCard extends StatelessWidget {
                         height: 48.h,
                         width: double.infinity,
                         decoration: BoxDecoration(
-                          color: Colors.blueAccent,
+                          color: colorScheme.primary,
                           borderRadius: BorderRadius.circular(16.r),
                           gradient: LinearGradient(
                             colors: [
-                              const Color(0xFF9418EC).withOpacity(0.4),
-                              // const Color(0xFF0AD7F6).withOpacity(0.6),
-                              const Color(0xFF0400F9).withOpacity(0.5),
+                              colorScheme.primary.withOpacity(0.8),
+                              colorScheme.secondary.withOpacity(0.9),
                             ],
                           ),
                         ),
@@ -183,13 +202,16 @@ class LoginCard extends StatelessWidget {
                 child: Text.rich(
                   TextSpan(
                     text: S.of(context).noAccount + " ",
-                    style: TextStyle(fontSize: 14.sp, color: Colors.black),
+                    style: TextStyle(
+                      fontSize: 14.sp,
+                      color: colorScheme.onSurface,
+                    ),
                     children: [
                       TextSpan(
                         text: S.of(context).signUp,
                         style: TextStyle(
                           fontSize: 14.sp,
-                          color: Colors.white,
+                          color: colorScheme.primary,
                           fontWeight: FontWeight.bold,
                         ),
                         recognizer: TapGestureRecognizer()

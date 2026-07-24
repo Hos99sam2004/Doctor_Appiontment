@@ -1,7 +1,32 @@
 class Routes {
   static const String splash = '/';
-  // static const String home = '/home';
+  static const String patientHomeScreen = '/patientHomeScreen';
   static const String onboarding = '/Onboarding';
   static const String login = '/Login';
   static const String profile = '/profile';
+  static const String completeProfile = '/CompleteProfile';
+  static const String underReview = '/underReview';
+  static const String doctorDashboard = '/doctorDashboard';
+  static const String doctorSchedule = '/doctorSchedule';
+  static const String doctorAppointments = '/doctorAppointments';
+  static const String doctorPatients = '/doctorPatients';
+  static const String medicalRecords = '/medicalRecords';
+  static const String electronicPrescription = '/electronicPrescription';
+  static const String doctorReviews = '/doctorReviews';
+  static const String notifications = '/notifications';
+  static const String doctorProfile = '/doctorProfile';
+  static const String allDoctors = '/allDoctors';
+  static const String doctorDetail = '/doctorDetail';
+  static const String selectTimeSlot = '/selectTimeSlot';
+  static const String myBookings = '/myBookings';
+  static const String bookingSuccess = '/bookingSuccess';
+  static const String search = '/search';
+  static const String filter = '/filter';
+  static const String favorites = '/favorites';
+  static const String patientNotifications = '/patientNotifications';
+  static const String patientProfile = '/patientProfile';
+  static const String editProfile = '/editProfile';
+  static const String patientSettings = '/patientSettings';
+  static const String addReview = '/addReview';
+  static const String rescheduleAppointment = '/rescheduleAppointment';
 }

@@ -14,18 +14,21 @@ class Login extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
     return BlocProvider.value(
       value: _cubit,
       child: Scaffold(
-        backgroundColor: const Color(0xffF6F9FC),
+        backgroundColor: theme.scaffoldBackgroundColor,
         body: Container(
           height: double.infinity,
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
+            gradient: LinearGradient(
               colors: [
-                Color.fromARGB(255, 42, 143, 245),
-                Color(0xFF89BDF0),
-                Color.fromARGB(255, 159, 189, 218),
+                colorScheme.primary.withOpacity(0.10),
+                colorScheme.secondaryContainer.withOpacity(0.45),
+                colorScheme.surface,
               ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,

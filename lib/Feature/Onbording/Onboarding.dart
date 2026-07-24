@@ -4,8 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hossam_templete_for_apps/Core/Routes/Routes.dart';
 import 'package:hossam_templete_for_apps/Core/Services/Prefs.dart';
 import 'package:hossam_templete_for_apps/Core/Services/service_locator.dart';
-// import 'package:hossam_templete_for_apps/Feature/Onbording/Onboarding_screen.dart';
-import 'package:hossam_templete_for_apps/generated/l10n.dart' show S;
+import 'package:hossam_templete_for_apps/generated/l10n.dart';
 
 class Onboarding extends StatefulWidget {
   const Onboarding({super.key});
@@ -22,22 +21,18 @@ class _OnboardingState extends State<Onboarding> {
       "titleKey": "onboardingTitle1",
       "descriptionKey": "onboardingDescription1",
       "image": "assets/images/onbo1.jpeg",
-
-      // "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTty_StL4s-czvLRnvjs-f4qazAS57qhtHf8oxwcva5waEL2jUko6RgNA_4LefXT_EvM9LMejqdeNJYGLCEXnTQhE0&s&ec=121532766",
     },
 
     {
       "titleKey": "onboardingTitle2",
       "descriptionKey": "onboardingDescription2",
       "image": "assets/images/onbo2.jpeg",
-      // "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTty_StL4s-czvLRnvjs-f4qazAS57qhtHf8oxwcva5waEL2jUko6RgNA_4LefXT_EvM9LMejqdeNJYGLCEXnTQhE0&s&ec=121532766",
     },
 
     {
       "titleKey": "onboardingTitle3",
       "descriptionKey": "onboardingDescription3",
       "image": "assets/images/onbo3.jpeg",
-      // "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTty_StL4s-czvLRnvjs-f4qazAS57qhtHf8oxwcva5waEL2jUko6RgNA_4LefXT_EvM9LMejqdeNJYGLCEXnTQhE0&s&ec=121532766",
     },
   ];
 
@@ -49,9 +44,14 @@ class _OnboardingState extends State<Onboarding> {
         width: double.infinity,
         decoration: BoxDecoration(
           gradient: LinearGradient(
+            colors: [
+              Color(0xffADA996),
+              Color(0xffF2F2F2),
+              Color(0xffDBDBDB),
+              Color(0xffEAEAEA),
+            ],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFF3A7D73), Color(0xFF6FAFA3), Color(0xFFAED9CF)],
           ),
         ),
         child: Padding(
@@ -136,7 +136,7 @@ class _OnboardingState extends State<Onboarding> {
                             textAlign: TextAlign.start,
                             style: TextStyle(
                               fontSize: 16.sp,
-                              color: Colors.grey[200],
+                              color: Colors.black,
                               height: 1.4,
                             ),
                           ),
@@ -202,8 +202,8 @@ class _OnboardingState extends State<Onboarding> {
                           gradient: LinearGradient(
                             colors: [
                               const Color(0xFF0400F9).withOpacity(0.5),
-                              const Color(0xFF0AD7F6).withOpacity(0.6),
                               const Color(0xFF9418EC).withOpacity(0.4),
+                              // const Color(0xFF0AD7F6).withOpacity(0.6),
                             ],
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,

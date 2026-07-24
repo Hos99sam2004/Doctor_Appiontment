@@ -41,6 +41,8 @@ class InputField extends StatefulWidget {
 class _InputFieldState extends State<InputField> {
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return TextFormField(
       validator: widget.validator,
       onFieldSubmitted: widget.submit,
@@ -53,18 +55,19 @@ class _InputFieldState extends State<InputField> {
           ? TextInputType.phone
           : TextInputType.text,
       obscureText: widget.isObscure,
-      style: TextStyle(fontSize: 14.sp),
+      style: TextStyle(fontSize: 14.sp, color: colorScheme.onSurface),
       decoration: InputDecoration(
         hintText: widget.hint ?? "  ",
         alignLabelWithHint: true,
         labelText: widget.label,
-        labelStyle: TextStyle(fontSize: 14.sp, color: Colors.indigo[900]),
-        prefixIcon: Icon(widget.icon, size: 20.sp),
+        labelStyle: TextStyle(fontSize: 14.sp, color: colorScheme.primary),
+        prefixIcon: Icon(widget.icon, size: 20.sp, color: colorScheme.primary),
         suffixIcon: widget.isPassword
             ? IconButton(
                 icon: Icon(
                   widget.isObscure ? Icons.visibility_off : Icons.visibility,
                   size: 20.sp,
+                  color: colorScheme.primary,
                 ),
                 onPressed: () {
                   setState(() {
@@ -74,7 +77,7 @@ class _InputFieldState extends State<InputField> {
               )
             : null,
         filled: true,
-        fillColor: Colors.grey.shade100,
+        fillColor: colorScheme.surfaceContainerHighest,
         contentPadding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 16.w),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12.r)),
       ),
